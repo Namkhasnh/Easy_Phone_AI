@@ -1,15 +1,12 @@
 # User story — EasyPhoneK
 
-> Môn CSE3045, dự án cá nhân. Viết ngày **03/12/2026**.
-> US-01 đến US-13 có từ bản yêu cầu đầu dự án và được cập nhật khi phạm vi thay đổi. US-14 đến US-17 tách ra hoặc bổ sung sau.
-> Mức ưu tiên được xếp lại khi viết tài liệu này, dựa trên thứ tự đã làm.
-
 **Vai người dùng** (giả định, chưa khảo sát, xem [BRAINSTORM.md](BRAINSTORM.md) mục 2):
 **Người dùng** là người dùng iPhone nói tiếng Việt. **Người lớn tuổi** là người cần chữ to, ít bước và được hướng dẫn.
 
 ## 1. Danh sách và mức ưu tiên
 
 Ưu tiên: **P1** bắt buộc · **P2** nên có · **P3** có thể có · **Sau** chưa làm trong đợt này.
+US-01 đến US-13 có từ đầu dự án; US-14 đến US-17 bổ sung sau. Mức ưu tiên cập nhật ngày 03/12/2026.
 
 | Mã | Là… | Tôi muốn… | Để… | Ưu tiên | Tình trạng |
 |---|---|---|---|---|---|
