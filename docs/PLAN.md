@@ -39,7 +39,7 @@ Kế hoạch ban đầu xếp theo thứ tự giai đoạn. Tuần 1–3 bên d�
 | Việc | Ước lượng | Phụ thuộc | Hạn dự kiến | Tình trạng |
 |---|---|---|---|---|
 | Hồ sơ ý tưởng, user story, yêu cầu, thiết kế, kế hoạch | 1 ngày | – | 03/12 | Đã viết |
-| Hồ sơ rủi ro | 1 buổi | Kế hoạch | 04/12 | Chưa làm |
+| Hồ sơ rủi ro | 1 buổi | Kế hoạch | 04/12 | Đã viết 03/12 |
 | Kiểm tra app trên iPhone, sửa lỗi | 1 buổi | – | 04/12 | Chưa làm |
 | Báo cáo kiểm thử | 1 buổi | Kiểm tra iPhone | 04/12 | Chưa làm |
 | Nghiệm thu, README, video demo | 1 buổi | Báo cáo kiểm thử | 05/12 | Chưa làm |
