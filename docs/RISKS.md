@@ -51,6 +51,6 @@ Ca thử và kết quả nằm trong `TEST-REPORT.md`.
 
 ## 4. Cách theo dõi
 
-- Xem lại danh sách rủi ro khi kết thúc mỗi giai đoạn hoặc khi có thay đổi lớn.
+- Danh sách này được lập ở tuần 4, tổng hợp từ các lỗi và thay đổi đã ghi trong quá trình làm. Từ nay đến ngày thi, xem lại sau mỗi việc trong [PLAN.md](PLAN.md).
 - Rủi ro đã xảy ra được ghi vào mục 2 kèm commit xử lý.
 - Lỗi làm mất dữ liệu hoặc làm app bị tắt được sửa trước mọi việc khác.
