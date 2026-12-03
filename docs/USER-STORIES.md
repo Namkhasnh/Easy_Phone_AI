@@ -1,11 +1,11 @@
 # User story — EasyPhoneK
 
-
+Bắt đầu dự án: 08/11/2026 · Cập nhật hồ sơ: 03/12/2026
 
 ## 1. Danh sách và mức ưu tiên
 
 Ưu tiên: **P1** bắt buộc · **P2** nên có · **P3** có thể có · **Sau** để giai đoạn sau.
-US-01 đến US-13 có từ đầu dự án; US-14 đến US-17 bổ sung sau. Mức ưu tiên cập nhật ngày 03/12/2026.
+US-01 đến US-13 có từ đầu dự án; US-14 đến US-17 bổ sung sau.
 
 | Mã | Là… | Tôi muốn… | Để… | Ưu tiên |
 |---|---|---|---|---|

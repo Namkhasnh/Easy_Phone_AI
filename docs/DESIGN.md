@@ -1,6 +1,6 @@
 # Thiết kế và cấu hình — EasyPhoneK
 
-Cập nhật: 03/12/2026
+Bắt đầu dự án: 08/11/2026 · Cập nhật hồ sơ: 03/12/2026
 
 ## 1. Công nghệ và lý do chọn
 

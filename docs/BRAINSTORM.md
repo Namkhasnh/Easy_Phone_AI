@@ -1,5 +1,7 @@
 # Hình thành ý tưởng — EasyPhoneK
 
+Bắt đầu dự án: 08/11/2026 · Cập nhật hồ sơ: 03/12/2026
+
 ## 1. Ý tưởng đến từ đâu
 
 - **Siri tiếng Việt chưa đáp ứng tốt.** Khi tự dùng, Siri hay hiểu sai hoặc thiếu chức năng mình cần.

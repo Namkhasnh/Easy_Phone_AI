@@ -1,5 +1,7 @@
 # Khởi tạo dự án và yêu cầu — EasyPhoneK
 
+Bắt đầu dự án: 08/11/2026 · Cập nhật hồ sơ: 03/12/2026
+
 ## 1. Mục tiêu
 
 Xây dựng trợ lý trên iPhone giúp người dùng làm việc hằng ngày bằng một câu tiếng Việt. App soạn sẵn việc cần làm, người dùng kiểm tra rồi xác nhận.
