@@ -19,11 +19,21 @@ build/
 __pycache__/
 .pytest_cache/
 
-# Local only, never pushed (owner 2026-11-11): Claude Code files and project docs
+# Local only, never pushed (owner 2026-11-11): Claude Code files and AI working docs
 .claude/
 .mcp.json
 CLAUDE.md
-docs/
+/docs/*
+# Course submission docs (CSE3045): the only files of docs/ that are pushed
+!/docs/BRAINSTORM.md
+!/docs/USER-STORIES.md
+!/docs/PROJECT.md
+!/docs/DESIGN.md
+!/docs/PLAN.md
+!/docs/RISKS.md
+!/docs/TEST-REPORT.md
+!/docs/RELEASE.md
+!/docs/evidence/
 
 # CodeGraph index (local, rebuilt by `codegraph init` / `codegraph sync`)
 .codegraph/
