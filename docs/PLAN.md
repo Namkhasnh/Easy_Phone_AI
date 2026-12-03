@@ -42,7 +42,7 @@ Kế hoạch ban đầu xếp theo thứ tự giai đoạn. Tuần 1–3 bên d�
 | Hồ sơ rủi ro | 1 buổi | Kế hoạch | 04/12 | Đã viết 03/12 |
 | Kiểm tra app trên iPhone, sửa lỗi | 1 buổi | – | 04/12 | Chưa làm |
 | Báo cáo kiểm thử | 1 buổi | Kiểm tra iPhone | 04/12 | Đã viết 03/12, chờ bổ sung kết quả iPhone |
-| Nghiệm thu, README, video demo | 1 buổi | Báo cáo kiểm thử | 05/12 | Chưa làm |
+| Nghiệm thu, README, video demo | 1 buổi | Báo cáo kiểm thử | 05/12 | Đã viết biên bản tự nghiệm thu, còn README và video |
 | Báo cáo 20–30 trang, slide | 1 ngày | Các hồ sơ trên | 05/12 | Chưa làm |
 | Gộp vào `main`, gắn tag bản nộp | 1 giờ | Tất cả | 05/12 | Chưa làm |
 
