@@ -17,7 +17,7 @@ Xây dựng trợ lý trên iPhone giúp người dùng làm việc hằng ngày
 | Trong phạm vi | Ngoài phạm vi |
 |---|---|
 | Nhập bằng giọng nói, chữ hoặc một ảnh | Tự điều khiển ứng dụng khác |
-| Lịch, lời nhắc, danh bạ, gọi điện, tin nhắn, chỉ đường | Đặt xe, đặt đồ ăn, thanh toán |
+| Lịch, lời nhắc, danh bạ, gọi điện, tin nhắn, chỉ đường | Đặt xe, đặt đồ ăn (US-13), thanh toán |
 | Tóm tắt Gmail và soạn thư nháp | Tự gửi email |
 | Âm lịch, ngày giỗ | Lịch lặp lại theo dương lịch, mời nhiều người |
 | Hướng dẫn dùng điện thoại, cảnh báo lừa đảo | Thực hiện chuyển tiền |
@@ -59,10 +59,10 @@ Tiêu chí chi tiết của từng story nằm trong [USER-STORIES.md](USER-STOR
 
 | Nhóm | Yêu cầu |
 |---|---|
-| Hiệu năng | Mỗi yêu cầu chờ tối đa 20 giây, quá thời gian thì báo lỗi và giữ bản nháp |
+| Hiệu năng | Mỗi lần gọi máy chủ chờ tối đa 20 giây; nếu vẫn lỗi thì báo rõ và giữ bản nháp |
 | Độ tin cậy | Mất mạng, tắt app hoặc chuyển ứng dụng không làm mất bản nháp; thử lại không tạo trùng |
 | Khả năng sử dụng | Tiếng Việt đơn giản; nút chính cao từ 56 pt; tối đa 2 nút chính mỗi màn hình |
-| Trợ năng | Làm được bằng chữ và nút; hỗ trợ cỡ chữ lớn nhất và VoiceOver; độ tương phản từ 4,5:1 |
+| Trợ năng (US-16) | Làm được bằng chữ và nút; hỗ trợ cỡ chữ lớn nhất và VoiceOver; độ tương phản từ 4,5:1 |
 | Bảo mật | Khóa AI chỉ nằm ở máy chủ; mỗi người chỉ đọc được dữ liệu của mình |
 | Quyền riêng tư | Chỉ gửi dữ liệu cần thiết; máy chủ không ghi nội dung người dùng vào log |
 | Chi phí | Giới hạn lượt AI mỗi người mỗi ngày và tổng chi phí mỗi tháng |
