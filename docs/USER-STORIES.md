@@ -4,7 +4,7 @@
 
 ## 1. Danh sách và mức ưu tiên
 
-Ưu tiên: **P1** bắt buộc · **P2** nên có · **P3** có thể có · **Sau** chưa làm trong đợt này.
+Ưu tiên: **P1** bắt buộc · **P2** nên có · **P3** có thể có · **Sau** để giai đoạn sau.
 US-01 đến US-13 có từ đầu dự án; US-14 đến US-17 bổ sung sau. Mức ưu tiên cập nhật ngày 03/12/2026.
 
 | Mã | Là… | Tôi muốn… | Để… | Ưu tiên |
@@ -37,30 +37,28 @@ US-01 đến US-13 có từ đầu dự án; US-14 đến US-17 bổ sung sau. M
 - App chỉ báo "đã xong" khi kiểm tra được kết quả. Mở ứng dụng khác không được tính là đã xong.
 
 ### P1 — bắt buộc
-| Mã | Tiêu chí | Kiểm thử liên quan |
-|---|---|---|
-| US-02 | Thấy và sửa được câu vừa nói · Thiếu thông tin thì hỏi **từng câu một** · Sửa được từng ô mà không làm lại từ đầu · Ngày không rõ thì hỏi lại | `ConversationTests`, `FollowUpPlannerTests`, `ReviewTests` |
-| US-04 | Báo trùng lịch trước khi tạo · Tạo xong thì đọc lại từ Lịch để chắc chắn có · Thử lại không tạo trùng | `CalendarExecutorTests`, `CalendarTodayTests` |
-| US-05 | Lời nhắc có giờ báo · Hoãn được 15 phút, 1 giờ hoặc sáng mai | `RemindersExecutorTests`, `RemindersScreenTests` |
-| US-06 | Gõ không dấu vẫn tìm ra · Nhiều người trùng tên thì **phải cho chọn** · Danh bạ không gửi lên máy chủ | `ContactsMatchTests`, `ContactPickerFlowTests` |
-| US-07 | Người có nhiều số thì cho chọn · Chỉ báo "đã chuyển sang gọi", không báo "đã gọi" | `CallExecutorTests`, `Flow2UITests` |
-| US-08 | Sửa được tin nhắn · Người dùng tự bấm Gửi · Hủy gửi thì quay lại bản nháp | `SMSExecutorTests`, `Flow2UITests` |
-| US-16 | Làm được bằng chữ và nút, không cần giọng nói · Cỡ chữ lớn nhất không bị cắt · Dùng được với VoiceOver | `AccessibilityAuditUITests`, `TextSizeTests` |
-| US-17 | Mất mạng, tắt app hoặc từ chối quyền thì bản nháp vẫn còn | `ResilienceUITests` |
+| Mã | Tiêu chí |
+|---|---|
+| US-02 | Thấy và sửa được câu vừa nói · Thiếu thông tin thì hỏi **từng câu một** · Sửa được từng ô mà không làm lại từ đầu · Ngày không rõ thì hỏi lại |
+| US-04 | Báo trùng lịch trước khi tạo · Tạo xong thì đọc lại từ Lịch để chắc chắn có · Thử lại không tạo trùng |
+| US-05 | Lời nhắc có giờ báo · Hoãn được 15 phút, 1 giờ hoặc sáng mai |
+| US-06 | Gõ không dấu vẫn tìm ra · Nhiều người trùng tên thì **phải cho chọn** · Danh bạ không gửi lên máy chủ |
+| US-07 | Người có nhiều số thì cho chọn · Chỉ báo "đã chuyển sang gọi", không báo "đã gọi" |
+| US-08 | Sửa được tin nhắn · Người dùng tự bấm Gửi · Hủy gửi thì quay lại bản nháp |
+| US-16 | Làm được bằng chữ và nút, không cần giọng nói · Cỡ chữ lớn nhất không bị cắt · Dùng được với VoiceOver |
+| US-17 | Mất mạng, tắt app hoặc từ chối quyền thì bản nháp vẫn còn |
 
 ### P2, P3
-| Mã | Tiêu chí | Kiểm thử liên quan |
-|---|---|---|
-| US-01 | Mở vào chế độ nghe từ màn hình chính, Siri, widget và Trung tâm điều khiển | `EntryPointTests` |
-| US-03 | Đọc chữ từ một ảnh · Sửa được mọi ô · Tạo được lịch hoặc lời nhắc từ ảnh | `Flow1UITests`, `OCRExtractTests` |
-| US-09 | Người dùng tự chọn địa điểm trong kết quả · Mở được ứng dụng bản đồ | `PlaceExecutorTests`, `PlacesScreenTests` |
-| US-10 | Việc được chia nhóm theo tình trạng · Bấm vào thì mở lại đúng bước | `HistoryTests` |
-| US-11 | Đăng nhập Google · Thấy số lượt còn lại · Hết lượt thì các việc không cần AI vẫn dùng được | `SignInViewModelTests`, `QuotaBlockTests`, `PurchaseTests` |
-| US-12 | Mỗi ý tóm tắt gắn với một thư · Thư soạn được lưu vào Thư nháp, **không tự gửi** | `MailTests`, `EmailReplyTests` |
-| US-14 | Hiện cả ngày âm và ngày dương · Giỗ hằng năm được tạo cho 5 năm, không trùng | `LunarCalendarTests`, `LunarSeriesTests` |
-| US-15 | Hiện từng bước một · Câu hỏi về tiền luôn có cảnh báo lừa đảo · Che mã OTP, số tài khoản trước khi gửi AI | `GuideScreenTests`, `GuideSafetySetTests` |
-
-US-13 chưa làm nên chưa có kiểm thử. Kết quả chạy kiểm thử sẽ có trong `TEST-REPORT.md`.
+| Mã | Tiêu chí |
+|---|---|
+| US-01 | Mở vào chế độ nghe từ màn hình chính, Siri, widget và Trung tâm điều khiển |
+| US-03 | Đọc chữ từ một ảnh · Sửa được mọi ô · Tạo được lịch hoặc lời nhắc từ ảnh |
+| US-09 | Người dùng tự chọn địa điểm trong kết quả · Mở được ứng dụng bản đồ |
+| US-10 | Việc được chia nhóm theo tình trạng · Bấm vào thì mở lại đúng bước |
+| US-11 | Đăng nhập Google · Thấy số lượt còn lại · Hết lượt thì các việc không cần AI vẫn dùng được |
+| US-12 | Mỗi ý tóm tắt gắn với một thư · Thư soạn được lưu vào Thư nháp, **không tự gửi** |
+| US-14 | Hiện cả ngày âm và ngày dương · Giỗ hằng năm được tạo cho 5 năm, không trùng |
+| US-15 | Hiện từng bước một · Câu hỏi về tiền luôn có cảnh báo lừa đảo · Che mã OTP, số tài khoản trước khi gửi AI |
 
 ## 3. Luồng sử dụng chính
 
