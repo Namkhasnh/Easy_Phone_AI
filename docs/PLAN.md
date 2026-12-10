@@ -1,6 +1,6 @@
 # Kế hoạch và theo dõi — EasyPhoneK
 
-Bắt đầu dự án: 08/11/2026 · Cập nhật hồ sơ: 03/12/2026
+Bắt đầu dự án: 08/11/2026 · Cập nhật hồ sơ: 10/12/2026
 
 **Thời gian:** 4 tuần, từ 08/11 đến 05/12/2026. **Ngày thi:** chưa có lịch.
 
@@ -31,7 +31,7 @@ Kế hoạch ban đầu xếp theo thứ tự giai đoạn. Tuần 1–3 bên d�
 | **1** (08–14/11) | 0, 1A, 1B, 1C; bắt đầu 1D | App nhận câu tiếng Việt và làm được việc trên iPhone | Xong 0, 1A, 1B, 1C; đã thử trên iPhone |
 | **2** (15–21/11) | 1D, Gmail, 1E, 1F, 1G | Gmail, mở nhanh, gói dịch vụ, máy chủ trực tuyến | Dừng 1D để ưu tiên Gmail; thêm nói chuyện rảnh tay |
 | **3** (22–28/11) | Hoàn thiện 1F, 1G; âm lịch; hướng dẫn từng bước | Các tính năng khác biệt với Siri | Đã lập trình và có kiểm thử tự động; **chưa kiểm tra đủ trên iPhone** |
-| **4** (29/11–05/12) | Hồ sơ, kiểm thử, sửa lỗi, nghiệm thu, báo cáo | Phiên bản và hồ sơ để nộp | Đang làm, xem mục 3 |
+| **4** (29/11–05/12) | Hồ sơ, kiểm thử, sửa lỗi, nghiệm thu, báo cáo | Phiên bản và hồ sơ để nộp | Hồ sơ và bản báo cáo đầu tiên xong 03/12; thử trên iPhone xong 10/12, **trễ 6 ngày** so với kế hoạch |
 | **Ngày thi** | Nộp toàn bộ dự án, thuyết trình, demo | Repo, báo cáo, slide | Chưa có lịch |
 
 ## 3. Công việc còn lại của tuần 4
@@ -40,10 +40,10 @@ Kế hoạch ban đầu xếp theo thứ tự giai đoạn. Tuần 1–3 bên d�
 |---|---|---|---|---|
 | Hồ sơ ý tưởng, user story, yêu cầu, thiết kế, kế hoạch | 1 ngày | – | 03/12 | Đã viết |
 | Hồ sơ rủi ro | 1 buổi | Kế hoạch | 04/12 | Đã viết 03/12 |
-| Kiểm tra app trên iPhone, sửa lỗi | 1 buổi | – | 04/12 | Chưa làm |
+| Kiểm tra app trên iPhone, sửa lỗi | 1 buổi | – | 04/12 | Xong 10/12, đạt hết, không phải sửa lỗi |
 | Báo cáo kiểm thử | 1 buổi | Kiểm tra iPhone | 04/12 | Đã viết 03/12, chờ bổ sung kết quả iPhone |
 | Nghiệm thu, README, video demo | 1 buổi | Báo cáo kiểm thử | 05/12 | Đã viết nghiệm thu và README, còn video |
-| Báo cáo 20–30 trang, slide | 1 ngày | Các hồ sơ trên | 05/12 | Chưa làm |
+| Báo cáo 20–30 trang, slide | 1 ngày | Các hồ sơ trên | 05/12 | Bản Word đầu tiên 03/12, đang chỉnh bố cục; slide chưa làm |
 | Gộp vào `main`, gắn tag bản nộp | 1 giờ | Tất cả | 05/12 | Chưa làm |
 
 Từ sau 05/12 đến ngày thi: diễn tập, cài lại app trên iPhone.
@@ -63,6 +63,7 @@ Từ sau 05/12 đến ngày thi: diễn tập, cài lại app trên iPhone.
 | 23/11 | Âm lịch | `62fe3d9` | Kiểm thử tự động đạt, chưa kiểm tra trên iPhone | Hướng dẫn từng bước |
 | 24/11 | Bộ hướng dẫn có sẵn | `fe1ef75` | Kiểm thử tự động đạt, chưa kiểm tra trên iPhone | Đánh giá tổng thể |
 | 27/11 | Sửa lỗi sau khi đánh giá AI | `fe790fa` | Đạt 82/86 câu thử | Nghiệm thu trên iPhone |
+| 10/12 | Thử toàn bộ trên iPhone | `5bf184f` | Đạt toàn bộ danh sách kiểm tra | Hoàn thiện báo cáo, gắn tag |
 
 ## 5. Thay đổi so với kế hoạch
 

@@ -1,6 +1,6 @@
 # Rủi ro và chất lượng — EasyPhoneK
 
-Bắt đầu dự án: 08/11/2026 · Cập nhật hồ sơ: 03/12/2026
+Bắt đầu dự án: 08/11/2026 · Cập nhật hồ sơ: 10/12/2026
 
 ## 1. Danh sách rủi ro
 
@@ -33,6 +33,7 @@ Khả năng và ảnh hưởng được đánh giá theo 3 mức: Cao, Vừa, Th
 | 19/11 | Google Cloud không nhận thẻ thanh toán | R03 | Chuyển sang Render | `d736afb` |
 | 22/11 | Yêu cầu gửi lúc mất mạng không hiện lại để làm tiếp | R03 | Đưa vào danh sách "Chưa gửi được" | `aa41f1a` |
 | 27/11 | AI tự chuyển ngày đã qua sang năm sau | R01 | Hỏi lại người dùng | `fe790fa` |
+| 10/12 | Thử trên iPhone xong sau hạn 04/12 | R07 | Hoàn tất toàn bộ danh sách kiểm tra, cập nhật kế hoạch | `5bf184f` |
 
 ## 3. Tiêu chí chất lượng
 
