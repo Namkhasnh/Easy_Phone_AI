@@ -36,7 +36,7 @@ Bảng dưới so sánh các cách giải cho cùng bài toán.
 **Lý do chọn đề tài và hướng D:**
 1. **Giải quyết nhu cầu thật:** có người cần một trợ lý như vậy.
 2. **Chi phí gần bằng 0:** dùng iPhone có sẵn, tài khoản Apple miễn phí, máy chủ và cơ sở dữ liệu gói miễn phí;
-   chi phí AI giới hạn 5 USD.
+   chi phí AI có giới hạn mỗi tháng.
 
 ## 4. Công cụ hỗ trợ
 

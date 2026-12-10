@@ -1,6 +1,6 @@
 # Khởi tạo dự án và yêu cầu — EasyPhoneK
 
-Bắt đầu dự án: 08/11/2026 · Cập nhật hồ sơ: 03/12/2026
+Bắt đầu dự án: 08/11/2026 · Cập nhật hồ sơ: 10/12/2026
 
 ## 1. Mục tiêu
 
@@ -12,7 +12,7 @@ Xây dựng trợ lý trên iPhone giúp người dùng làm việc hằng ngày
 | MT2 | Làm được việc thật trên iPhone | Lịch, lời nhắc, gọi điện, tin nhắn và chỉ đường chạy trên iPhone thật |
 | MT3 | An toàn | Không tự gửi, không tự gọi, không báo sai kết quả |
 | MT4 | Dễ dùng | Làm được mọi luồng chính với chữ lớn và VoiceOver |
-| MT5 | Chi phí thấp | Chi phí AI không quá 5 USD mỗi tháng, các dịch vụ khác dùng gói miễn phí |
+| MT5 | Chi phí thấp | Chi phí AI không quá 1 USD mỗi tháng, các dịch vụ khác dùng gói miễn phí |
 
 ## 2. Phạm vi
 

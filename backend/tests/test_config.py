@@ -7,7 +7,7 @@ def test_defaults(monkeypatch):
     s = Settings(_env_file=None)
     assert (s.FREE_DAILY_QUOTA, s.PREMIUM_DAILY_QUOTA) == (30, 300)  # D-314
     assert (s.REQUEST_BUDGET_SECONDS, s.LLM_TIMEOUT_SECONDS) == (18, 12)
-    assert s.MONTHLY_SPEND_CAP_USD == 5
+    assert s.MONTHLY_SPEND_CAP_USD == 1  # D-343
     assert s.TRANSCRIBE_PER_HOUR == 30
     assert s.QUOTA_DAY_TZ == "Asia/Ho_Chi_Minh"
     assert s.ALLOW_XCODE_STOREKIT is False

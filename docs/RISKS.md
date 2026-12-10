@@ -11,7 +11,7 @@ Khả năng và ảnh hưởng được đánh giá theo 3 mức: Cao, Vừa, Th
 | R01 | AI hiểu sai yêu cầu | Cao | Vừa | Sai ngày giờ, thiếu thông tin trong bản nháp | Luôn cho xem lại; ngày không rõ thì hỏi | Người dùng sửa bản nháp; thêm câu lỗi vào bộ thử |
 | R02 | Gọi hoặc nhắn nhầm người | Vừa | Cao | Nhiều người trùng tên | Bắt buộc chọn người; người dùng tự bấm Gửi | Hủy ở màn hình của iPhone |
 | R03 | Máy chủ hoặc AI chậm, ngừng hoạt động | Vừa | Cao | Chờ lâu, báo lỗi kết nối | Giữ máy chủ hoạt động; câu đơn giản xử lý trên máy | Giữ bản nháp, cho thử lại |
-| R04 | Chi phí AI vượt 5 USD mỗi tháng | Thấp | Vừa | Chi phí ghi nhận tăng nhanh | Giới hạn lượt mỗi người và tổng chi phí | Máy chủ tự dừng gọi AI |
+| R04 | Chi phí AI vượt 1 USD mỗi tháng | Thấp | Vừa | Chi phí ghi nhận tăng nhanh | Giới hạn lượt mỗi người và tổng chi phí | Máy chủ tự dừng gọi AI |
 | R05 | Lộ khóa bí mật hoặc dữ liệu cá nhân | Thấp | Cao | Khóa xuất hiện trong Git hoặc log | Khóa để ngoài Git; không ghi nội dung người dùng vào log | Thu hồi và thay khóa ngay |
 | R06 | App hết hạn cài đặt trước ngày thi | Cao | Cao | App không mở được sau 7 ngày | Cài lại 1–2 ngày trước ngày thi | Chiếu video demo quay sẵn |
 | R07 | Không kịp hoàn thành trong 4 tuần | Cao | Cao | Việc trong [PLAN.md](PLAN.md) trễ hạn | Làm phần chính trước, chia nhỏ việc | Bỏ phần chưa cần, ghi rõ là chưa làm |

@@ -76,6 +76,7 @@ Từ sau 05/12 đến ngày thi: diễn tập, cài lại app trên iPhone.
 | 19/11 | Đổi máy chủ từ Google Cloud sang Render | Google Cloud không nhận thẻ thanh toán | Không phát sinh chi phí |
 | 22/11 | Thêm âm lịch, hướng dẫn từng bước và cảnh báo lừa đảo | Sản phẩm còn giống Siri | Bỏ đặt xe, đồ ăn khỏi đợt này |
 | 27/11 | Giữ đọc ảnh ở mức đơn giản | Nói bằng giọng nhanh hơn | Bỏ phần AI phân tích ảnh trực tiếp |
+| 10/12 | Giảm giới hạn chi phí AI từ 5 xuống 1 USD mỗi tháng | Chi phí thực tế thấp hơn nhiều | Máy chủ dừng gọi AI sớm hơn khi vượt giới hạn |
 
 ## 6. Cách theo dõi
 
