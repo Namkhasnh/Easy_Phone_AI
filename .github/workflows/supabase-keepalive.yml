@@ -1,0 +1,42 @@
+# Keeps the free-plan Supabase project from being auto-paused for low activity.
+# Supabase pauses free projects with too few database queries over 7 days; /v1/health
+# deliberately never touches the database (D-235), so the uptime monitor does not count.
+# This job runs one read-only `select 1` every 2 days.
+#
+# Setup: add a repository secret named SUPABASE_KEEPALIVE_DB_URL (Settings > Secrets and
+# variables > Actions) holding the same Postgres connection string the backend uses as
+# DATABASE_URL. Then run this workflow once by hand from the Actions tab to check it.
+#
+# Note: GitHub turns off scheduled workflows in a public repo after 60 days with no commits.
+name: supabase-keepalive
+
+on:
+  schedule:
+    - cron: "17 3 */2 * *" # 03:17 UTC every 2 days (10:17 in Vietnam)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Install Postgres client
+        run: sudo apt-get install -y -qq postgresql-client > /dev/null
+      - name: Run a read-only query
+        env:
+          DB_URL: ${{ secrets.SUPABASE_KEEPALIVE_DB_URL }}
+        run: |
+          if [ -z "$DB_URL" ]; then
+            echo "::error::Repository secret SUPABASE_KEEPALIVE_DB_URL is not set."
+            exit 1
+          fi
+          # Never echo the URL; psql only prints the query result.
+          psql "$DB_URL" -X -q -v ON_ERROR_STOP=1 -t -c "select 1 as keepalive;" > /dev/null
+          echo "Supabase keep-alive query succeeded."
