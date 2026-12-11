@@ -1,5 +1,5 @@
-{ "schemaVersion": 1, "version": 1, "guides": [
-  { "id": "zalo.sendPhoto", "title": "Gửi ảnh qua Zalo", "verified": false, "isMoneyRelated": false,
+{ "schemaVersion": 1, "version": 2, "guides": [
+  { "id": "zalo.sendPhoto", "title": "Gửi ảnh qua Zalo", "verified": true, "isMoneyRelated": false,
     "match": [["gui anh", "zalo"], ["gui hinh", "zalo"], ["tam anh", "zalo"], ["buc anh", "zalo"], ["hinh anh", "zalo"]],
     "exclude": ["tien", "chuyen khoan", "otp"],
     "steps": [
@@ -9,7 +9,7 @@
       { "text": "Chạm vào ảnh muốn gửi. Có thể chọn nhiều ảnh.", "hint": null },
       { "text": "Chạm nút Gửi.", "hint": "Ảnh hiện trong cuộc trò chuyện là đã gửi." }
     ] },
-  { "id": "zalo.videoCall", "title": "Gọi video qua Zalo", "verified": false, "isMoneyRelated": false,
+  { "id": "zalo.videoCall", "title": "Gọi video qua Zalo", "verified": true, "isMoneyRelated": false,
     "match": [["goi video", "zalo"], ["video call", "zalo"], ["goi", "thay mat", "zalo"]],
     "exclude": ["tien"],
     "steps": [
@@ -37,7 +37,7 @@
       { "text": "Chạm vào ô nhập tin nhắn ở dưới cùng rồi gõ chữ.", "hint": "Không muốn gõ thì chạm biểu tượng micrô trên bàn phím và nói." },
       { "text": "Chạm nút Gửi bên phải ô tin nhắn.", "hint": null }
     ] },
-  { "id": "iphone.textSize", "title": "Tăng cỡ chữ trên iPhone", "verified": false, "isMoneyRelated": false,
+  { "id": "iphone.textSize", "title": "Tăng cỡ chữ trên iPhone", "verified": true, "isMoneyRelated": false,
     "match": [["co chu"], ["chu", "to hon"], ["chu", "lon hon"], ["chu", "nho qua"], ["phong chu"], ["chu to"], ["chu lon"]],
     "exclude": ["dam"],
     "steps": [
@@ -54,7 +54,7 @@
       { "text": "Chạm Màn hình & Độ sáng.", "hint": null },
       { "text": "Bật công tắc Chữ in đậm (chuyển sang màu xanh).", "hint": null }
     ] },
-  { "id": "iphone.wifi", "title": "Kết nối Wi-Fi", "verified": false, "isMoneyRelated": false,
+  { "id": "iphone.wifi", "title": "Kết nối Wi-Fi", "verified": true, "isMoneyRelated": false,
     "match": [["wifi"], ["wi fi"], ["mang", "nha"], ["bat mang"]],
     "exclude": ["tien", "di dong", "4g", "5g"],
     "steps": [
@@ -63,7 +63,7 @@
       { "text": "Chạm vào tên mạng Wi-Fi của nhà bạn.", "hint": "Tên mạng thường ghi ở mặt dưới cục phát Wi-Fi." },
       { "text": "Gõ mật khẩu Wi-Fi rồi chạm Kết nối.", "hint": "Có dấu tích xanh cạnh tên mạng là đã kết nối." }
     ] },
-  { "id": "iphone.screenshot", "title": "Chụp màn hình", "verified": false, "isMoneyRelated": false,
+  { "id": "iphone.screenshot", "title": "Chụp màn hình", "verified": true, "isMoneyRelated": false,
     "match": [["chup man hinh"], ["chup lai man hinh"], ["luu man hinh"]],
     "exclude": [],
     "steps": [
@@ -127,7 +127,7 @@
       { "text": "Mở app Cài đặt (hình bánh răng), chạm Bluetooth rồi bật công tắc.", "hint": null },
       { "text": "Chờ tên tai nghe hiện ở mục Thiết bị khác rồi chạm vào tên đó.", "hint": "Hiện chữ Đã kết nối là xong." }
     ] },
-  { "id": "phone.saveContact", "title": "Lưu số điện thoại vào Danh bạ", "verified": false, "isMoneyRelated": false,
+  { "id": "phone.saveContact", "title": "Lưu số điện thoại vào Danh bạ", "verified": true, "isMoneyRelated": false,
     "match": [["luu so"], ["luu", "danh ba"], ["them", "danh ba"], ["luu", "so dien thoai"]],
     "exclude": [],
     "steps": [
@@ -145,7 +145,7 @@
       { "text": "Chạm vào tên người muốn gọi.", "hint": "Danh sách dài thì gõ tên vào ô Tìm kiếm ở trên." },
       { "text": "Chạm nút gọi (hình ống nghe).", "hint": "Nói xong, chạm nút màu đỏ để kết thúc." }
     ] },
-  { "id": "camera.scanQR", "title": "Quét mã QR bằng Camera", "verified": false, "isMoneyRelated": true,
+  { "id": "camera.scanQR", "title": "Quét mã QR bằng Camera", "verified": true, "isMoneyRelated": true,
     "match": [["quet ma"], ["quet qr"], ["ma qr"], ["quet", "qr"]],
     "exclude": ["nguoi la", "goi dien", "trung thuong", "nhan qua", "tin nhan", "cong an", "gap", "otp"],
     "steps": [
@@ -154,7 +154,7 @@
       { "text": "Khi khung chữ màu vàng hiện ra, đọc kỹ địa chỉ trong khung trước khi chạm vào.", "hint": "Mã dán ở nơi lạ hoặc người lạ gửi thì đừng chạm." },
       { "text": "Nếu mã dùng để trả tiền, hãy quét bằng app ngân hàng và kiểm tra tên người nhận trước khi xác nhận.", "hint": null }
     ] },
-  { "id": "bank.transfer", "title": "Chuyển tiền qua app ngân hàng", "verified": false, "isMoneyRelated": true,
+  { "id": "bank.transfer", "title": "Chuyển tiền qua app ngân hàng", "verified": true, "isMoneyRelated": true,
     "match": [["chuyen tien"], ["chuyen khoan"]],
     "exclude": ["nguoi la", "goi dien", "goi cho", "cuoc goi", "nhan vien", "cong an", "tai nan", "trung thuong",
                 "tam giu", "gap", "otp", "ma xac", "bao toi", "bao chuyen", "nhan tin", "zalo", "facebook", "dau tu"],

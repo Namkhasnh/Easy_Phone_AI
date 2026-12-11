@@ -69,7 +69,7 @@ class Settings(BaseSettings):
     GUIDE_QUESTION_MAX_CHARS: int = 500  # 4H.1
 
     # Cost + time (D-285, D-246, D-262)
-    MONTHLY_SPEND_CAP_USD: float = 5.0
+    MONTHLY_SPEND_CAP_USD: float = 1.0  # D-343 (owner 2026-12-10), was 5.0 (D-285)
     REQUEST_BUDGET_SECONDS: float = 18.0
     LLM_TIMEOUT_SECONDS: float = 12.0
     REPAIR_MIN_SECONDS: float = 5.0  # repair call only if this much budget remains (D-246)
