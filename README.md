@@ -6,7 +6,7 @@ Dự án cá nhân môn **CSE3045 – Học theo dự án Khoa học và Kỹ th
 
 <img src="docs/evidence/man-hinh-chinh.png" alt="Màn hình chính của EasyPhoneK" width="260">
 
-**Video demo:** sẽ bổ sung.
+**Demo:** trình bày trực tiếp trong buổi thuyết trình. Cách tự chạy: xem mục [Chạy thử](#chạy-thử).
 
 ## Bài toán
 

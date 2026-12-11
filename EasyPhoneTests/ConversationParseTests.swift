@@ -168,7 +168,9 @@ struct ConversationParseTests {
         #expect(api.parseCalls.count == 2)
         let call = api.parseCalls[1]
         #expect(call.key != api.parseCalls[0].key)                           // one key per call (D-245)
-        #expect(call.request.text == "thứ Hai tuần sau lúc 8 giờ" && call.request.inputMode == .text)
+        // Empty date field: the first request rides along (owner 2026-12-11), so an hour said there is not lost.
+        #expect(call.request.text == "thứ Hai tuần sau lúc 8 giờ (câu ban đầu: Nhắc tôi uống thuốc)")
+        #expect(call.request.inputMode == .text)
         #expect(call.request.context.draftId == draft.id)
         #expect(call.request.context.answeringFieldId == "dueDate")
         #expect(call.request.context.currentDraft?.steps.first?.fields.map(\.id) == ["title", "dueDate", "notes", "lunarDate", "lunarRecurrence"])
@@ -234,6 +236,52 @@ struct ConversationParseTests {
         #expect(!body.contains("contactId") && !body.contains("phoneNumber"))  // D-056
     }
 
+    /// Owner 2026-12-11: "lịch 7h sáng tuần sau đi ăn cưới" → "ngày nào?" → "thứ 4" must keep "7h sáng".
+    @Test func dateAnswerCarriesTheFirstRequest() async throws {
+        let api = MockAPIClient(parseSequence: [.success(try Self.fixture("missingTime")),
+                                                .success(try Self.fixture("followUpAnswer"))])
+        let draft = typed("lịch 7h sáng tuần sau đi ăn cưới")
+        let vm = model(api, draft: draft)
+        await vm.onAppear()
+        #expect(vm.prompt?.fieldId == "dueDate")
+        vm.answerText = "thứ 4"
+        await vm.sendAnswer()
+        #expect(api.parseCalls[1].request.text == "thứ 4 (câu ban đầu: lịch 7h sáng tuần sau đi ăn cưới)")
+    }
+
+    @Test func nonDateAnswerIsSentAlone() async throws {
+        let smsMissingBody = DraftBuilderTests.draft([DraftBuilderTests.step("sms", "open",
+            [("recipientName", "mẹ"), ("body", nil)])])
+        let api = MockAPIClient(parseSequence: [.success(smsMissingBody)])
+        let vm = model(api, draft: typed("Nhắn mẹ"))
+        await vm.onAppear()
+        vm.answerText = "Con về muộn"
+        await vm.sendAnswer()
+        #expect(api.parseCalls[1].request.text == "Con về muộn")
+    }
+
+    @Test func answeredQuestionsStayOnScreenLikeAChat() async throws {
+        let api = MockAPIClient(parseSequence: [.success(try Self.fixture("missingTime")),
+                                                .success(try Self.fixture("followUpAnswer"))])
+        let vm = model(api, draft: typed("Nhắc tôi uống thuốc"))
+        await vm.onAppear()
+        guard case .followUp(let f) = vm.mode else { Issue.record("mode \(vm.mode)"); return }
+        vm.answerText = "thứ Hai tuần sau lúc 8 giờ"
+        await vm.sendAnswer()
+        #expect(vm.turns.map(\.question) == [f.question])
+        #expect(vm.turns.map(\.answer) == ["thứ Hai tuần sau lúc 8 giờ"])
+    }
+
+    @Test func failedAnswerLeavesNoChatTurn() async throws {
+        let api = MockAPIClient(parseSequence: [.success(try Self.fixture("missingTime")),
+                                                .failure(.network(.offline))])
+        let vm = model(api, draft: typed("Nhắc tôi uống thuốc"))
+        await vm.onAppear()
+        vm.answerText = "thứ Hai tuần sau lúc 8 giờ"
+        await vm.sendAnswer()
+        #expect(vm.turns.isEmpty)                                            // the answer is still in the field
+    }
+
     @Test func unsupportedAnswerAsksTheSameQuestionAgain() async throws {
         let api = MockAPIClient(parseSequence: [.success(try Self.fixture("missingTime")),
                                                 .success(try Self.fixture("unsupported"))])
@@ -270,6 +318,7 @@ struct ConversationParseTests {
         #expect(f.question == "Bạn muốn hẹn thứ Sáu nào?")
         #expect(f.chips.map(\.label) == ["Thứ Sáu 13/11 (hôm nay)", "Thứ Sáu 20/11"])
         vm.pick(f.chips[1])
+        #expect(vm.turns.map(\.answer) == ["Thứ Sáu 20/11"])                  // the chip stays on screen as the answer
         #expect(api.parseCalls.count == 1)                                   // no AI call, no unit
         #expect(draft.steps[0].field("startDate")?.value == "2026-11-20T09:00:00+07:00")
         #expect(draft.steps[0].field("startDate")?.source == .user)

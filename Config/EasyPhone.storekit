@@ -20,9 +20,6 @@
     "_askToBuyEnabled" : false,
     "_billingGracePeriodEnabled" : false,
     "_billingIssuesEnabled" : false,
-    "_compatibilityTimeRate" : {
-      "3" : 6
-    },
     "_disableDialogs" : false,
     "_failTransactionsEnabled" : false,
     "_locale" : "vi",
@@ -31,7 +28,7 @@
     "_storeKitErrors" : [
 
     ],
-    "_timeRate" : 15
+    "_timeRate" : 0
   },
   "subscriptionBundleGroups" : [
 

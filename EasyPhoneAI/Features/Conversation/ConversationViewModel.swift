@@ -33,6 +33,15 @@ import OSLog
         var id: String { fieldId + "|" + value }
     }
 
+    /// One answered follow-up, kept so S03 reads like a chat: Khoai's question, then the user's answer.
+    // TODO(spec): UI_SCREENS S03 shows only the first request + the current question; owner 2026-12-11 asked for the
+    // earlier questions and answers too.
+    struct Turn: Equatable, Sendable, Identifiable {
+        let id = UUID()
+        let question: String
+        let answer: String
+    }
+
     /// What the user gave in mode 4; consumed by the follow-up loop (1B.14).
     enum FollowUpAnswer: Equatable, Sendable {
         case chip(DateChip)          // D-251: on device, no `/v1/parse`, no unit
@@ -77,6 +86,8 @@ import OSLog
     var answerText = ""
     /// Last answer given in mode 4.
     private(set) var lastAnswer: FollowUpAnswer?
+    /// Earlier questions and answers of this request, oldest first (shown above the current question).
+    private(set) var turns: [Turn] = []
     /// The question shown in mode 4 (which step / field the answer is for).
     private(set) var prompt: FollowUpPrompt?
     /// Set when nothing is left to ask: the View replaces S03 with S04 of this draft.
@@ -431,6 +442,7 @@ import OSLog
         transcribeTask?.cancel()
         parseTask?.cancel()
         mode = workingReturnMode ?? .transcript
+        dropPendingTurn(returningTo: mode)
         workingReturnMode = nil
     }
 
@@ -490,6 +502,7 @@ import OSLog
         lastAnswer = .chip(chip)
         guard let prompt, prompt.fieldId == chip.fieldId, let draft = currentDraft else { return }
         stopReading()
+        turns.append(Turn(question: f.question, answer: chip.label))
         engine.edit(fieldId: chip.fieldId, value: chip.value, stepId: prompt.stepId, in: draft)
         advance(draft)
     }
@@ -502,6 +515,7 @@ import OSLog
         let answer = answerText.trimmingCharacters(in: .whitespacesAndNewlines)
         lastAnswer = .text(answer)
         guard let prompt, let draft = currentDraft else { return }
+        turns.append(Turn(question: followUp.question, answer: answer))
         if let date = localTimeAnswer(answer, fieldId: prompt.fieldId, stepId: prompt.stepId, in: draft) {
             engine.edit(fieldId: prompt.fieldId, value: date, stepId: prompt.stepId, in: draft)   // no unit, ~0 s
             advance(draft)
@@ -509,8 +523,33 @@ import OSLog
         }
         let context = ParseRequest.ParseContext(draftId: draft.id, answeringFieldId: prompt.fieldId,
                                                 currentDraft: DraftBuilder.wireDraft(draft))
-        await runParse(text: answer, inputMode: answerInputMode, context: context, draft: draft,
-                       returnMode: .followUp(followUp))
+        await runParse(text: answerRequest(answer, fieldId: prompt.fieldId, stepId: prompt.stepId, in: draft),
+                       inputMode: answerInputMode, context: context, draft: draft, returnMode: .followUp(followUp))
+    }
+
+    static let dateFieldIds: Set<String> = ["startDate", "endDate", "dueDate"]
+
+    /// Owner 2026-12-11: "lịch 7h sáng tuần sau đi ăn cưới" → "ngày nào?" → "thứ 4" was asked "mấy giờ?" again. The draft
+    /// keeps no date for "tuần sau" (no day), so the hour lived only in the first sentence, which the answer call did
+    /// not carry. An answer to an EMPTY date field now carries the first request too, so the AI can join day + hour.
+    // TODO(spec): AI_PROMPTS §1.1 sends only the answer; the first request rides inside the answer text (no prompt change).
+    func answerRequest(_ answer: String, fieldId: String, stepId: UUID, in draft: TaskDraft) -> String {
+        guard Self.dateFieldIds.contains(fieldId),
+              let step = draft.steps.first(where: { $0.id == stepId }), step.field(fieldId)?.value == nil else {
+            return answer
+        }
+        let original = draft.originalInput.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !original.isEmpty, original != answer else { return answer }
+        let combined = UserMessage(key: "conv.answerRequest", args: [answer, original]).text
+        return combined.count <= Self.maxRequestLength ? combined : answer
+    }
+
+    /// API_CONTRACT §3.2 (D-238): `/v1/parse` text is 1–2000 characters.
+    static let maxRequestLength = 2000
+
+    /// The answer did not take (error / unsupported): it is still in the field, so it leaves the chat history.
+    private func dropPendingTurn(returningTo returnMode: Mode) {
+        if case .followUp = returnMode, !turns.isEmpty { turns.removeLast() }
     }
 
     /// Eval 2026-11-27 (x_follow_time): a bare, clear time answer ("4 giờ chiều", "8 giờ sáng mai") to an empty
@@ -633,6 +672,7 @@ import OSLog
         stopReading()
         tts.stop()
         text = ""
+        turns = []
         mode = .transcript
         await speakAgain()
     }
@@ -696,6 +736,7 @@ import OSLog
                 // TODO(spec): an `unsupported` reply to a follow-up answer is not specified; the same question is
                 // asked again with `conv.parseFailed` (the draft keeps its steps).
                 mode = returnMode
+                dropPendingTurn(returningTo: returnMode)
                 noticeKey = "conv.parseFailed"
                 return
             }
@@ -761,6 +802,7 @@ import OSLog
         let code = (error as? AppError)?.code ?? "generic"
         Self.logger.info("parse failed: \(code, privacy: .public)")       // D-059: code only
         mode = returnMode
+        dropPendingTurn(returningTo: returnMode)
         noticeKey = Self.noticeKey(forParseError: code)
         quotaBlock = QuotaBlock.from(error)                                // D-088, D-241
     }
