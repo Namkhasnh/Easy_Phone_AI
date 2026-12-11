@@ -1009,6 +1009,18 @@
         }
       }
     },
+    "conv.answerRequest" : {
+      "comment" : "Request text sent to /v1/parse for an answer to an empty date question: answer, then the first request (owner 2026-12-11, TODO(spec)); not shown",
+      "extractionState" : "manual",
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (câu ban đầu: %@)"
+          }
+        }
+      }
+    },
     "conv.replyRequest" : {
       "comment" : "Request text sent to /v1/parse for a reply (2.6b, TODO(spec)); not shown",
       "extractionState" : "manual",

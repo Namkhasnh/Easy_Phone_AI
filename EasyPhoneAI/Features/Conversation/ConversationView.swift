@@ -173,6 +173,7 @@ struct ConversationView: View {
                 .foregroundStyle(Tokens.Colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        earlierTurns
         assistantBubble(live: true) {
             HStack(spacing: Tokens.Space.s) {
                 ProgressView().tint(Tokens.Colors.primary)
@@ -190,6 +191,7 @@ struct ConversationView: View {
                 .foregroundStyle(Tokens.Colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        earlierTurns
         assistantBubble(live: true) { Text(verbatim: followUp.question) }   // the ONE question, already localized
         if !followUp.chips.isEmpty {
             // Each chip ≥ 56pt; tapping fills the field on device — no AI call, no unit (D-251).
@@ -233,6 +235,19 @@ struct ConversationView: View {
             .background(Tokens.Colors.surface, in: RoundedRectangle(cornerRadius: Tokens.Radius.button))
             .overlay { RoundedRectangle(cornerRadius: Tokens.Radius.button).strokeBorder(Tokens.Colors.border) }
             .focused($textFocused)
+    }
+
+    /// Earlier questions and answers, oldest first, so the screen reads like a chat (owner 2026-12-11).
+    @ViewBuilder private var earlierTurns: some View {
+        ForEach(viewModel.turns) { turn in
+            assistantBubble { Text(verbatim: turn.question) }
+            userBubble {
+                Text(verbatim: turn.answer)
+                    .font(Tokens.Fonts.fieldValue)
+                    .foregroundStyle(Tokens.Colors.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 
     // MARK: - Mode 5: unsupported (spec §11, D-280)
