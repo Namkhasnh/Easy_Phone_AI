@@ -5,7 +5,7 @@
 #
 # Setup: add a repository secret named SUPABASE_KEEPALIVE_DB_URL (Settings > Secrets and
 # variables > Actions) holding the same Postgres connection string the backend uses as
-# DATABASE_URL. Then run this workflow once by hand from the Actions tab to check it.
+# DATABASE_URL (a trailing ?pgbouncer=true is fine). Then run this workflow once by hand from the Actions tab to check it.
 #
 # Note: GitHub turns off scheduled workflows in a public repo after 60 days with no commits.
 name: supabase-keepalive
@@ -37,6 +37,13 @@ jobs:
             echo "::error::Repository secret SUPABASE_KEEPALIVE_DB_URL is not set."
             exit 1
           fi
+          # Drop driver-only options (e.g. ?pgbouncer=true, used by asyncpg/Prisma) that psql rejects,
+          # so the secret can hold the same value as the backend's DATABASE_URL.
+          base="${DB_URL%%\?*}"
+          query=""
+          if [ "$base" != "$DB_URL" ]; then
+            query=$(printf '%s' "${DB_URL#*\?}" | tr '&' '\n' | grep -Ev '^(pgbouncer|connection_limit|pool_timeout|statement_cache_size)=' | paste -sd '&' - || true)
+          fi
           # Never echo the URL; psql only prints the query result.
-          psql "$DB_URL" -X -q -v ON_ERROR_STOP=1 -t -c "select 1 as keepalive;" > /dev/null
+          psql "$base${query:+?$query}" -X -q -v ON_ERROR_STOP=1 -t -c "select 1 as keepalive;" > /dev/null
           echo "Supabase keep-alive query succeeded."
