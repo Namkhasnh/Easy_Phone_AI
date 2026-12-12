@@ -5,7 +5,7 @@ Bắt đầu dự án: 08/11/2026 · Cập nhật hồ sơ: 03/12/2026
 ## 1. Danh sách và mức ưu tiên
 
 Ưu tiên: **P1** bắt buộc · **P2** nên có · **P3** có thể có · **Sau** để giai đoạn sau.
-US-01 đến US-13 có từ đầu dự án; US-14 đến US-16 bổ sung sau.
+US-01 đến US-13 có từ đầu dự án; US-14 đến US-17 bổ sung sau.
 
 | Mã | Là… | Tôi muốn… | Để… | Ưu tiên |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ US-01 đến US-13 có từ đầu dự án; US-14 đến US-16 bổ sung sau.
 | US-14 | Người dùng | đặt lịch giỗ, rằm theo âm lịch | không phải tự đổi ngày | P2 |
 | US-15 | Người lớn tuổi | được chỉ từng bước dùng điện thoại và cảnh báo lừa đảo | tự làm được và an toàn hơn | P2 |
 | US-16 | Người lớn tuổi | dùng app với chữ to, nút lớn hoặc trình đọc màn hình | không cần người khác giúp | **P1** |
-
+| US-17 | Người dùng | không mất việc đang làm khi mất mạng hoặc tắt app | không phải làm lại từ đầu | **P1** |
 
 ## 2. Tiêu chí chấp nhận
 
@@ -46,7 +46,7 @@ US-01 đến US-13 có từ đầu dự án; US-14 đến US-16 bổ sung sau.
 | US-07 | Người có nhiều số thì cho chọn · Chỉ báo "đã chuyển sang gọi", không báo "đã gọi" |
 | US-08 | Sửa được tin nhắn · Người dùng tự bấm Gửi · Hủy gửi thì quay lại bản nháp |
 | US-16 | Làm được bằng chữ và nút, không cần giọng nói · Cỡ chữ lớn nhất không bị cắt · Dùng được với VoiceOver |
-
+| US-17 | Mất mạng, tắt app hoặc từ chối quyền thì bản nháp vẫn còn |
 
 ### P2, P3
 | Mã | Tiêu chí |
